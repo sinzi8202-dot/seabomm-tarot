@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F6F2EB" />
+  <title>Seabomm — 고민 해결 타로</title>
+  <meta name="description" content="고민에 집중하면서 한 장의 카드를 뽑아 보세요. 정방향·역방향 44가지 현실 조언 | Seabomm Design" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sinzi8202-dot.github.io/seabomm-tarot/" />
+  <meta property="og:site_name" content="Seabomm Design" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="마음을 비추는 한 장의 기록 · Seabomm 고민 해결 타로" />
+  <meta property="og:description" content="22장 × 정방향·역방향 44가지 찰진 현실 조언! 고민될 때 한 장 뽑아 보세요." />
+  <meta property="og:image" content="https://sinzi8202-dot.github.io/seabomm-tarot/og-image.png" />
+  <meta property="og:image:secure_url" content="https://sinzi8202-dot.github.io/seabomm-tarot/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Seabomm 고민 해결 타로 — 마음을 비추는 한 장의 기록" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="마음을 비추는 한 장의 기록 · Seabomm 고민 해결 타로" />
+  <meta name="twitter:description" content="22장 × 정방향·역방향 44가지 찰진 현실 조언! 고민될 때 한 장 뽑아 보세요." />
+  <meta name="twitter:image" content="https://sinzi8202-dot.github.io/seabomm-tarot/og-image.png" />
+
+  <!-- Google Fonts & Pretendard CDN (오프라인/미니앱 fallback 지원) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Gowun+Batang:wght@400;700&family=Hahmlet:wght@400;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+  />
+
+  <style>
+    @font-face {
+      font-family: "Paperlogy";
+      src: url("Paperlogy-5Medium.ttf") format("truetype");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Paperlogy";
+      src: url("Paperlogy-7Bold.ttf") format("truetype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Paperlogy";
+      src: url("Paperlogy-8ExtraBold.ttf") format("truetype");
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg-paper: #F6F2EB;
+      --card-surface: #FCFBF7;
+      --sage: #5F6F52;
+      --sage-soft: rgba(95, 111, 82, 0.14);
+      --sage-line: rgba(95, 111, 82, 0.28);
+      --terracotta: #C88A5B;
+      --terracotta-soft: rgba(200, 138, 91, 0.18);
+      --ink: #2B2D28;
+      --ink-muted: #585B53;
+      --shadow-card: 0 12px 26px rgba(43, 45, 40, 0.12), 0 2px 6px rgba(43, 45, 40, 0.06);
+      --shadow-card-active: 0 24px 48px rgba(43, 45, 40, 0.2), 0 8px 18px rgba(200, 138, 91, 0.18);
+
+      --font-serif: "Gowun Batang", "Hahmlet", "Noto Serif KR", "AppleMyungjo", Georgia, serif;
+      --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      --font-hand: "Caveat", "Nanum Pen", "Gowun Batang", Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 종이 그레인 질감 (가벼운 SVG noise data-uri) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.15'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100dvh;
+      min-height: 100vh;
+      padding-top: env(safe-area-inset-top, 12px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      overflow: clip; /* QA 보정: 포커스 이동 시에도 컨테이너가 스크롤되지 않도록 */
+    }
+
+    /* ============================================
+       진입 화면 (헤더 없음 · 대형 에디토리얼 타이틀 + 광폭 부채꼴)
+       ============================================ */
+    .intro-stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      transition: opacity 0.35s ease;
+    }
+
+    .intro-stage.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* v6: 상단 미니멀 에디토리얼 바 + 보태니컬 엠블럼 */
+    .top-hairline {
+      width: 100%;
+      max-width: 440px;
+      padding: calc(env(safe-area-inset-top, 10px) + 6px) 22px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Paperlogy", var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--sage);
+      border-bottom: 1px solid var(--sage-line);
+      transition: opacity 0.3s ease;
+    }
+
+    .intro-stage.is-hidden .top-hairline {
+      opacity: 0;
+    }
+
+    .intro-emblem {
+      width: 42px;
+      height: 42px;
+      margin: 0 auto 14px;
+      display: block;
+      color: var(--sage);
+    }
+
+    .intro-copy {
+      width: 100%;
+      max-width: 440px;
+      padding: clamp(44px, 10dvh, 92px) 20px 0; /* v6: 상단 바 + 엠블럼과 조화로운 상단 여백 */
+      text-align: center;
+      transition: transform 0.45s ease, opacity 0.35s ease;
+    }
+
+    .intro-kicker {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      margin: 0 0 14px;
+    }
+
+    .intro-title {
+      font-family: "Paperlogy", var(--font-sans);
+      font-size: clamp(23px, 6.2vw, 28px);
+      font-weight: 800; /* v8: 한 단계 두껍게 Paperlogy 8ExtraBold */
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+      color: var(--sage); /* v7: 세이지 올리브 브랜드 컬러 적용 */
+      margin: 0 0 14px;
+      white-space: nowrap;
+      word-break: keep-all;
+    }
+
+    .intro-highlight {
+      color: inherit;
+      font-style: normal;
+      padding: 0;
+    }
+
+    .intro-highlight::after {
+      display: none;
+    }
+
+    .intro-sub {
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      margin: 0;
+      word-break: keep-all;
+    }
+
+    /* 하단 영문 브랜드 표기 */
+    .brand-foot {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(env(safe-area-inset-bottom, 10px) + 20px);
+      text-align: center;
+      font-family: "Paperlogy", var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: rgba(95, 111, 82, 0.72);
+      pointer-events: none;
+      z-index: 2;
+      transition: opacity 0.25s ease;
+    }
+
+    .intro-stage.is-hidden .brand-foot {
+      opacity: 0;
+    }
+
+    /* 하단 광폭 부채꼴 덱 (390px 기준 0~390px 꽉 차게) */
+    .deck-zone {
+      position: relative;
+      width: 100%;
+      height: 356px;
+      margin-top: auto;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: visible;
+    }
+
+    .click-cue {
+      position: absolute;
+      bottom: 312px; /* v14: Click! + 화살표를 카드에서 한 발짝 띄워 덱 전체를 가리키게 */
+      left: 50%;
+      transform: translateX(-10px);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      pointer-events: none;
+      animation: cueFloat 2.8s ease-in-out infinite;
+      transition: opacity 0.25s ease;
+    }
+
+    .click-cue.is-hidden {
+      opacity: 0;
+    }
+
+    .click-label {
+      font-family: var(--font-hand);
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 0.9;
+      color: var(--terracotta);
+      transform: rotate(-8deg) translateX(18px);
+      text-shadow: 0 2px 8px rgba(200, 138, 91, 0.16);
+      white-space: nowrap;
+    }
+
+    .click-arrow {
+      width: 56px;
+      height: 36px;
+      margin-top: -1px;
+      margin-left: 2px;
+      overflow: visible;
+    }
+
+    @keyframes cueFloat {
+      0%, 100% {
+        transform: translateX(-10px) translateY(0);
+      }
+      50% {
+        transform: translateX(-10px) translateY(-5px);
+      }
+    }
+
+    .tarot-fan {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .fan-card {
+      position: absolute;
+      bottom: 98px; /* v10: 카드 부채꼴 전체를 위로 +32px 상향 */
+      left: 50%;
+      width: clamp(96px, 26.6vw, 110px);
+      height: clamp(162px, 44.8vw, 186px);
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      transform-origin: center 225%;
+      transform:
+        translateX(calc(-50% + var(--tx)))
+        translateY(var(--ty))
+        rotate(var(--rot));
+      z-index: var(--z);
+      transition:
+        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.32s ease;
+      touch-action: manipulation;
+    }
+
+    .fan-card:focus-visible {
+      outline: 2.5px solid var(--terracotta);
+      outline-offset: 3px;
+      border-radius: 12px;
+    }
+
+    .fan-card-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 11px;
+      background: var(--card-surface);
+      border: 1px solid rgba(95, 111, 82, 0.25);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .fan-card:hover,
+    .fan-card.is-hover {
+      z-index: 30;
+      transform:
+        translateX(calc(-50% + var(--tx)))
+        translateY(calc(var(--ty) - 34px))
+        rotate(calc(var(--rot) * 0.65));
+    }
+
+    .fan-card:hover .fan-card-inner,
+    .fan-card.is-hover .fan-card-inner {
+      box-shadow: var(--shadow-card-active);
+    }
+
+    .tarot-fan.has-hover .fan-card.shift-left {
+      transform:
+        translateX(calc(-50% + var(--tx) - var(--spread, 10px)))
+        translateY(var(--ty))
+        rotate(calc(var(--rot) - 3.2deg));
+    }
+
+    .tarot-fan.has-hover .fan-card.shift-right {
+      transform:
+        translateX(calc(-50% + var(--tx) + var(--spread, 10px)))
+        translateY(var(--ty))
+        rotate(calc(var(--rot) + 3.2deg));
+    }
+
+    .tarot-fan.is-picking .fan-card:not(.is-selected) {
+      opacity: 0;
+      transform:
+        translateX(calc(-50% + var(--tx)))
+        translateY(calc(var(--ty) + 52px))
+        rotate(var(--rot))
+        scale(0.92);
+      pointer-events: none;
+    }
+
+    .tarot-fan.is-picking .fan-card.is-selected {
+      z-index: 50;
+      transform: translateX(-50%) translateY(-170px) rotate(0deg) scale(1.22);
+      opacity: 0;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease 0.36s;
+    }
+
+    /* ============================================
+       결과 화면 (확대 카드 + 가독성 강화)
+       ============================================ */
+    .result-view {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: calc(env(safe-area-inset-top, 12px) + 14px) 20px calc(env(safe-area-inset-bottom, 14px) + 16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .result-view.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .flip-scene {
+      position: relative;
+      width: 100%;
+      max-width: 350px;
+      height: min(560px, 68dvh);
+      min-height: 468px;
+      perspective: 1500px;
+    }
+
+    .flip-glow {
+      position: absolute;
+      inset: -14px;
+      border-radius: 28px;
+      background: radial-gradient(circle, rgba(200, 138, 91, 0.24) 0%, rgba(95, 111, 82, 0.1) 52%, transparent 76%);
+      opacity: 0;
+      transform: scale(0.92);
+      pointer-events: none;
+      transition: opacity 0.7s ease, transform 0.8s ease;
+    }
+
+    .result-view.is-flipped .flip-glow {
+      opacity: 1;
+      transform: scale(1.03);
+    }
+
+    .flip-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.82s cubic-bezier(0.2, 0.85, 0.25, 1);
+    }
+
+    .result-view.is-flipped .flip-card {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 18px;
+      background: var(--card-surface);
+      border: 1px solid var(--sage-line);
+      box-shadow: var(--shadow-card-active);
+      overflow: hidden;
+    }
+
+    .card-face--back {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .card-face--front {
+      transform: rotateY(180deg);
+      padding: 14px;
+      display: flex;
+    }
+
+    .front-frame {
+      width: 100%;
+      height: 100%;
+      border: 1px solid rgba(95, 111, 82, 0.28);
+      border-radius: 13px;
+      padding: 20px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      position: relative;
+    }
+
+    .front-frame::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(200, 138, 91, 0.25);
+      border-radius: 9px;
+      pointer-events: none;
+    }
+
+    .front-top {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .card-num {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--terracotta);
+      text-align: center;
+    }
+
+    /* v9: 정방향/역방향 뱃지 */
+    .dir-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 5px;
+      padding: 4px 11px 4px 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .dir-badge.is-upright {
+      color: var(--sage);
+      background: rgba(95, 111, 82, 0.13);
+      border-color: rgba(95, 111, 82, 0.34);
+    }
+
+    .dir-badge.is-reversed {
+      color: #9A5A2D;
+      background: rgba(200, 138, 91, 0.18);
+      border-color: rgba(200, 138, 91, 0.52);
+    }
+
+    .dir-icon {
+      width: 13px;
+      height: 13px;
+      flex: none;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dir-badge.is-reversed .dir-icon {
+      transform: rotate(180deg);
+    }
+
+    .card-symbol {
+      width: 68px;
+      height: 68px;
+      margin: 5px auto 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-symbol svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-symbol.is-reversed svg {
+      transform: rotate(180deg);
+    }
+
+    .card-title {
+      font-family: "Paperlogy", var(--font-sans);
+      font-size: clamp(25px, 7.2vw, 29px);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin: 0 0 7px;
+      text-align: center;
+      word-break: keep-all;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 9px;
+    }
+
+    .chip {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--sage);
+      background: var(--sage-soft);
+      border-radius: 999px;
+      padding: 4px 11px;
+    }
+
+    .front-bottom {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .advice-block {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .section-label {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--terracotta);
+      text-align: center;
+    }
+
+    .card-advice {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      line-height: 1.62;
+      color: var(--ink);
+      margin: 0;
+      text-align: center;
+      word-break: keep-all;
+    }
+
+    .card-tip-box {
+      width: 100%;
+      background: var(--bg-paper);
+      border: 1px solid rgba(95, 111, 82, 0.2);
+      border-radius: 12px;
+      padding: 9px 12px 10px;
+      text-align: center;
+    }
+
+    .card-tip-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      margin-bottom: 2px;
+      text-align: center;
+    }
+
+    .card-tip-text {
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      margin: 0;
+      text-align: center;
+      word-break: keep-all;
+    }
+
+    .lucky-line {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 2px 7px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.4;
+      text-align: center;
+      word-break: keep-all;
+    }
+
+    .lucky-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .lucky-tag svg {
+      width: 13px;
+      height: 13px;
+      flex: none;
+    }
+
+    .card-watermark {
+      margin-top: 7px;
+      text-align: center;
+      font-family: "Paperlogy", var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      color: rgba(95, 111, 82, 0.48);
+      user-select: none;
+    }
+
+    .lucky-tag > span::after {
+      content: ":";
+    }
+
+    .lucky-tag.is-good {
+      color: var(--sage);
+    }
+
+    .lucky-tag.is-warn {
+      color: #9A5A2D;
+    }
+
+    .lucky-text {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .result-actions {
+      width: 100%;
+      max-width: 350px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      flex: 1;
+      min-height: 50px;
+      border-radius: 13px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.16s ease, background-color 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--sage);
+      color: #FCFBF7;
+    }
+
+    .btn-primary:hover {
+      background: #4F5E44;
+    }
+
+    .btn-secondary {
+      background: var(--card-surface);
+      color: var(--ink);
+      border-color: var(--sage-line);
+    }
+
+    .btn-secondary:hover {
+      background: #EFECE4;
+    }
+
+    .result-links {
+      width: 100%;
+      max-width: 350px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .text-link {
+      font-size: 14px;
+      color: var(--ink-muted);
+      text-decoration: none;
+      padding: 6px 8px;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: 8px;
+      background: none;
+      border: none;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .text-link:hover {
+      color: var(--sage);
+      background: rgba(95, 111, 82, 0.08);
+    }
+
+    .text-link strong {
+      color: var(--sage);
+      font-weight: 600;
+    }
+
+    .link-sep {
+      color: var(--sage-line);
+      font-size: 13px;
+    }
+
+    /* 토스트 */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(env(safe-area-inset-bottom, 14px) + 22px);
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: #FCFBF7;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 11px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 80;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.is-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media (max-height: 740px) {
+      .flip-scene {
+        height: min(500px, 64dvh);
+        min-height: 430px;
+      }
+      .front-frame {
+        padding: 13px 14px 12px;
+      }
+      .dir-badge {
+        font-size: 11.5px;
+        padding: 3px 10px 3px 8px;
+      }
+      .card-symbol {
+        width: 48px;
+        height: 48px;
+      }
+      .card-title {
+        font-size: clamp(20px, 5.8vw, 23px);
+        margin-bottom: 4px;
+      }
+      .chip {
+        font-size: 11.5px;
+        padding: 3px 9px;
+      }
+      .card-advice {
+        font-size: 14.5px;
+        line-height: 1.5;
+      }
+      .card-tip-box {
+        padding: 6px 10px 7px;
+      }
+      .card-tip-text {
+        font-size: 13.5px;
+      }
+      .front-bottom {
+        gap: 5px;
+      }
+      .lucky-line {
+        font-size: 11.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="intro-stage" id="introStage" aria-label="고민 해결 타로">
+      <div class="top-hairline" aria-hidden="true">
+        <span>TODAY · TAROT</span>
+        <span>22 CARDS</span>
+      </div>
+
+      <div class="intro-copy" id="introCopy">
+        <svg class="intro-emblem" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <circle cx="22" cy="22" r="20" stroke="#5F6F52" stroke-width="0.9" stroke-opacity="0.35" />
+          <path d="M22 31V17" stroke="#5F6F52" stroke-width="1.3" stroke-linecap="round" />
+          <path d="M22 25C17.8 24.4 15.6 21.5 16 18.2C19.2 18.4 21.8 20.8 22 25Z" stroke="#5F6F52" stroke-width="1.2" stroke-linejoin="round" />
+          <path d="M22 22.5C26 21.7 28 19 27.6 15.8C24.5 16.2 22.1 18.6 22 22.5Z" stroke="#5F6F52" stroke-width="1.2" stroke-linejoin="round" />
+          <path d="M22 9L23.2 12.2L26.4 13.4L23.2 14.6L22 17.8L20.8 14.6L17.6 13.4L20.8 12.2L22 9Z" fill="#C88A5B" />
+        </svg>
+        <p class="intro-kicker">오늘의 타로</p>
+        <h1 class="intro-title">마음을 비추는 한 장의 기록</h1>
+        <p class="intro-sub">고민에 집중하면서 한 장의 카드를 선택해 주세요</p>
+      </div>
+
+      <div class="deck-zone" id="deckZone">
+        <div class="click-cue" id="clickCue" aria-hidden="true">
+          <span class="click-label">Click!</span>
+          <svg class="click-arrow" viewBox="0 0 80 56" fill="none">
+            <path
+              d="M42 6C26 14 17 24 14 44"
+              stroke="#C88A5B"
+              stroke-width="2.1"
+              stroke-linecap="round"
+              stroke-dasharray="3.5 5"
+            />
+            <path
+              d="M54 22L56 16L58 22L64 24L58 26L56 32L54 26L48 24L54 22Z"
+              stroke="#C88A5B"
+              stroke-width="1.35"
+              stroke-linejoin="round"
+            />
+            <circle cx="44" cy="28" r="1.4" fill="#C88A5B" />
+          </svg>
+        </div>
+
+        <div class="tarot-fan" id="tarotFan" role="group" aria-label="타로 카드 덱 13장"></div>
+      </div>
+
+      <footer class="brand-foot">Seabomm Design</footer>
+    </section>
+
+    <section class="result-view" id="resultView" aria-live="polite">
+      <div class="flip-scene">
+        <div class="flip-glow" aria-hidden="true"></div>
+        <div class="flip-card" id="flipCard">
+          <div class="card-face card-face--back" id="resultBackFace"></div>
+          <article class="card-face card-face--front">
+            <div class="front-frame">
+              <div class="front-top">
+                <span class="card-num" id="resNum">01 / 22</span>
+                <div class="dir-badge is-upright" id="resDirBadge">
+                  <svg class="dir-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4L5.4 13.6H10.1V21.6H13.9V13.6H18.6L12 2.4Z" fill="currentColor"/></svg>
+                  <span id="resDirText">정방향 · 지금 밀고 갈 때</span>
+                </div>
+                <div class="card-symbol" id="resSymbol" aria-hidden="true"></div>
+                <h2 class="card-title" id="resTitle">결론부터 보내기</h2>
+                <div class="chip-row" id="resChips"></div>
+              </div>
+
+              <div class="front-bottom">
+                <div class="advice-block">
+                  <span class="section-label">현실 한 줄</span>
+                  <p class="card-advice" id="resAdvice"></p>
+                </div>
+                <div class="card-tip-box">
+                  <span class="card-tip-label">오늘 딱 하나</span>
+                  <p class="card-tip-text" id="resTip"></p>
+                </div>
+                <div class="lucky-line" id="resLucky">
+                  <span class="lucky-tag is-good" id="resLuckyTag"></span>
+                  <span class="lucky-text" id="resLuckyText"></span>
+                </div>
+                <div class="card-watermark" aria-hidden="true">Seabomm Design</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="btn btn-secondary" id="redrawBtn">다시 뽑기</button>
+        <button type="button" class="btn btn-primary" id="shareBtn">결과 공유하기</button>
+      </div>
+
+      <div class="result-links">
+        <a class="text-link" id="blogLink" href="https://m.blog.naver.com/jjong1640" target="_blank" rel="noopener noreferrer">
+          <strong>새봄디자인 블로그 보기</strong> →
+        </a>
+        <span class="link-sep" aria-hidden="true">·</span>
+        <button type="button" class="text-link" id="inquiryBtn">맞춤 디자인·인쇄 문의하기</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ============================================
+       수정하기 쉬운 링크·문구 상수 슬롯
+       ============================================ */
+    const CONFIG = {
+      brandName: "Seabomm",
+      totalCards: 22,
+      blogUrl: "https://m.blog.naver.com/jjong1640",
+      inquiryMode: "link", // 'link' | 'toast'
+      inquiryUrl: "https://m.blog.naver.com/jjong1640",
+      inquiryToastMessage: "새봄디자인 블로그에서 맞춤 디자인·인쇄 문의를 남겨 주세요."
+    };
+
+    /* ============================================
+       22장 전체 카드 데이터 (01~12 유지 + 13~22 추가)
+       ============================================ */
+    const CARDS = [
+    {
+      num: "01",
+      icon: "breath",
+      theme: "휴식·컨디션·번아웃",
+      upright: {
+        sub: "잠시 멈출 때",
+        title: "할 일 반만 남기기",
+        keywords: ["#번아웃", "#우선순위"],
+        advice: "체력이 바닥나면 실수도 같이 늘어요. 오늘 목록에서 내일 넘겨도 안 망할 일부터 지워요.",
+        action: "투두리스트 3개만 남기고 지우기",
+        lucky: "주의할 것: 밤샘 수정 고집"
+      },
+      reversed: {
+        sub: "빈틈 채울 때",
+        title: "미룬 연락 틈새 처리",
+        keywords: ["#방전회복", "#정리"],
+        advice: "쉬는 게 아니라 죄책감만 쌓이는 중이라면 짧은 처리가 나아요. 5분짜리 하나만 털고 누워요.",
+        action: "안 읽은 알림 1건만 답장하기",
+        lucky: "행운의 행동: 물 한 잔 후 눈 감기"
+      }
+    },
+    {
+      num: "02",
+      icon: "nib",
+      theme: "AI·업무 효율·새로운 시도",
+      upright: {
+        sub: "지금 밀고 갈 때",
+        title: "초안은 AI에 맡기기",
+        keywords: ["#AI초안", "#속도전"],
+        advice: "빈 화면 앞에서 30분 멍하니 있지 말아요. 거친 초안이라도 뽑아 두면 고치는 건 훨씬 빨라요.",
+        action: "핵심 3줄 적고 초안 생성하기",
+        lucky: "행운의 행동: 10분 타이머 켜기"
+      },
+      reversed: {
+        sub: "손볼 때",
+        title: "복붙 티부터 지우기",
+        keywords: ["#검수", "#말투교정"],
+        advice: "그대로 보냈다간 상대가 금방 눈치채요. 내 입버릇 두 마디만 섞어도 사람 냄새가 나요.",
+        action: "첫 문장·끝 문장 직접 고치기",
+        lucky: "주의할 것: 확인 없이 바로 발송"
+      }
+    },
+    {
+      num: "03",
+      icon: "paper",
+      theme: "돈·지출·가치",
+      upright: {
+        sub: "잠시 멈출 때",
+        title: "오늘 결제 보류",
+        keywords: ["#충동구매", "#예산방어"],
+        advice: "할인 마감 문구는 늘 급하게 만들어요. 장바구니에 두고 하루만 자도 안 살 이유가 생겨요.",
+        action: "결제창 닫고 찜 목록만 남기기",
+        lucky: "주의할 것: 밤 11시 장바구니 결제"
+      },
+      reversed: {
+        sub: "제값 받을 때",
+        title: "무료 봉사 멈추기",
+        keywords: ["#단가현실", "#가치"],
+        advice: "친절로 시작한 추가 작업이 계속 쌓이면 내 시간만 깎여요. 범위 밖 요청엔 선을 그어야 해요.",
+        action: "추가 요청 범위 메모해 두기",
+        lucky: "행운의 행동: 견적 기준표 꺼내기"
+      }
+    },
+    {
+      num: "04",
+      icon: "knot",
+      theme: "인간관계·연락·눈치",
+      upright: {
+        sub: "선 긋기",
+        title: "손해 보는 친절 멈추기",
+        keywords: ["#눈치끄기", "#경계"],
+        advice: "다 맞춰 주면 고마움보다 당연함이 커져요. 거절은 차가운 게 아니라 내 일정을 지키는 기술이에요.",
+        action: "이번 주는 일정 불가라고 말하기",
+        lucky: "주의할 것: 죄책감에 일정 끼워넣기"
+      },
+      reversed: {
+        sub: "오해 풀기",
+        title: "읽씹에 흔들리지 않기",
+        keywords: ["#연락스트레스", "#현실해석"],
+        advice: "답장이 늦다고 화난 건 아닐 때가 대부분이에요. 상대 사정일 확률이 높으니 혼자 시나리오 쓰지 말아요.",
+        action: "채팅방 알림 끄고 딴짓하기",
+        lucky: "행운의 행동: 톡 대신 할 일 확인"
+      }
+    },
+    {
+      num: "05",
+      icon: "ruler",
+      theme: "일·마감·프로젝트",
+      upright: {
+        sub: "정리할 때",
+        title: "결론부터 보내기",
+        keywords: ["#보고스킬", "#마감"],
+        advice: "배경 설명이 길어지면 답이 더 늦어져요. 되는지 안 되는지, 언제 되는지만 맨 앞에 두세요.",
+        action: "메시지 첫 줄에 결론 적기",
+        lucky: "행운의 행동: 불릿 3개로 압축하기"
+      },
+      reversed: {
+        sub: "기준 맞출 때",
+        title: "말 안 통하는 기준 정리",
+        keywords: ["#피드백", "#합의"],
+        advice: "수정 요청이 자꾸 도는 건 기준이 문서에 없어서예요. 말로 넘기지 말고 합의된 한 줄을 남기세요.",
+        action: "수정 기준 2줄 카톡에 남기기",
+        lucky: "주의할 것: 구두 약속만 믿기"
+      }
+    },
+    {
+      num: "06",
+      icon: "palette",
+      theme: "선택·미루기·실행",
+      upright: {
+        sub: "지금 밀고 갈 때",
+        title: "일단 30분만",
+        keywords: ["#미루기탈출", "#착수"],
+        advice: "끝낼 생각 하니까 시작이 무서운 거예요. 30분만 붙잡고 안 되면 그때 다시 고민해도 늦지 않아요.",
+        action: "파일 열고 제목·목차만 적기",
+        lucky: "행운의 행동: 책상 위 컵 치우기"
+      },
+      reversed: {
+        sub: "판 엎을 때",
+        title: "완벽주의 내려놓기",
+        keywords: ["#출시우선", "#초안"],
+        advice: "열 번 고쳐도 안 나갈 결과물보다 한 번 낸 80점짜리가 나아요. 시장 반응은 내고 나서야 보여요.",
+        action: "보류 폴더 파일 1개 꺼내기",
+        lucky: "주의할 것: 폰트·색만 계속 바꾸기"
+      }
+    },
+    {
+      num: "07",
+      icon: "lens",
+      theme: "일·마감·프로젝트",
+      upright: {
+        sub: "구멍 찾기",
+        title: "병목 한 군데만 잡기",
+        keywords: ["#일정관리", "#병목"],
+        advice: "전체가 꼬인 것 같아도 막힌 지점은 보통 하나예요. 승인 대기나 자료 요청부터 찔러 보세요.",
+        action: "대기 중인 상대에게 한 줄 톡",
+        lucky: "행운의 행동: 캘린더 빈칸 확인"
+      },
+      reversed: {
+        sub: "과몰입 주의",
+        title: "남의 시안 비교 끄기",
+        keywords: ["#비교금지", "#자존감"],
+        advice: "레퍼런스만 계속 보다간 내 결이 다 지워져요. 참고는 딱 세 장까지만 보고 닫아 버려요.",
+        action: "참고 탭 닫고 내 파일 띄우기",
+        lucky: "주의할 것: 새벽 레퍼런스 서핑"
+      }
+    },
+    {
+      num: "08",
+      icon: "star",
+      theme: "AI·업무 효율·새로운 시도",
+      upright: {
+        sub: "질문 바꿀 때",
+        title: "조건 두 개만 추가하기",
+        keywords: ["#프롬프트", "#효율"],
+        advice: "결과가 밍밍하면 대상과 톤을 안 넣었을 확률이 커요. 누구한테 보낼지만 정해도 답이 확 달라져요.",
+        action: "대상·분량 적어 다시 묻기",
+        lucky: "행운의 행동: 잘 나온 프롬프트 저장"
+      },
+      reversed: {
+        sub: "도구 다이어트",
+        title: "새 툴 구독 멈추기",
+        keywords: ["#구독정리", "#실속"],
+        advice: "기능 구경이 일하는 착각을 줄 때가 있어요. 지금 쓰는 앱 하나로 끝낼 수 있는지 먼저 봐요.",
+        action: "안 쓰는 앱·구독 목록 확인하기",
+        lucky: "주의할 것: 무료체험 자동결제"
+      }
+    },
+    {
+      num: "09",
+      icon: "seed",
+      theme: "돈·지출·가치",
+      upright: {
+        sub: "씨앗 심기",
+        title: "고정비부터 깎기",
+        keywords: ["#현금흐름", "#절약"],
+        advice: "커피 참는 것보다 매달 새는 고정비 하나 끊는 게 훨씬 커요. 통장 내역에서 자동이체부터 훑어요.",
+        action: "최근 결제 내역 5줄 점검하기",
+        lucky: "행운의 행동: 영수증 사진 정리"
+      },
+      reversed: {
+        sub: "현금 방어",
+        title: "미수금 독촉 미루지 않기",
+        keywords: ["#정산", "#현실감각"],
+        advice: "돈 얘기 꺼내기 민망해도 안 받으면 내 손해예요. 정산 일정 확인 차원으로 가볍게 물어봐요.",
+        action: "미정산 건 날짜·금액 메모하기",
+        lucky: "주의할 것: '다음에 챙길게요' 방치"
+      }
+    },
+    {
+      num: "10",
+      icon: "bookmark",
+      theme: "인간관계·연락·눈치",
+      upright: {
+        sub: "기록 남기기",
+        title: "감정 대신 팩트만 적기",
+        keywords: ["#소통기록", "#방어"],
+        advice: "서운함을 길게 쓰면 방어만 올라와요. 언제 무엇이 달랐는지 사실만 짧게 남겨 두는 게 편해요.",
+        action: "메모장에 사실 2줄만 적기",
+        lucky: "주의할 것: 보내기 전 5분 대기"
+      },
+      reversed: {
+        sub: "거리 두기",
+        title: "모든 모임 거절하기",
+        keywords: ["#에너지관리", "#거절연습"],
+        advice: "거절할 때마다 길게 변명하면 더 지쳐요. 이번엔 못 간다고 짧게 닫는 연습도 필요해요.",
+        action: "불참 의사 한 줄로 보내기",
+        lucky: "주의할 것: 과도한 사과 이모티콘"
+      }
+    },
+    {
+      num: "11",
+      icon: "compass",
+      theme: "선택·미루기·실행",
+      upright: {
+        sub: "방향 잡기",
+        title: "둘 중 덜 아까운 쪽",
+        keywords: ["#의사결정", "#선택"],
+        advice: "완벽한 정답은 없어요. 두 선택 중 나중에 후회해도 감당할 수 있는 쪽으로 고르면 돼요.",
+        action: "A·B 장점 한 개씩 비교하기",
+        lucky: "행운의 행동: 동전 던져 마음 확인"
+      },
+      reversed: {
+        sub: "판 뒤집기",
+        title: "새 판 짜기",
+        keywords: ["#방향전환", "#손절"],
+        advice: "이미 방향이 틀어진 일에 시간만 더 붓는 중일 수 있어요. 접을 건 접고 판을 다시 짜요.",
+        action: "중단할 항목 1개 동그라미",
+        lucky: "주의할 것: 매몰비용 집착"
+      }
+    },
+    {
+      num: "12",
+      icon: "sprout",
+      theme: "휴식·컨디션·번아웃",
+      upright: {
+        sub: "리셋할 때",
+        title: "오늘 판 다시 깔기",
+        keywords: ["#초기화", "#기분전환"],
+        advice: "어제 꼬인 흐름을 억지로 끌고 가지 말아요. 책상 위 치우고 새 파일 하나 여는 게 훨씬 빨라요.",
+        action: "불필요한 탭 닫고 새 메모 열기",
+        lucky: "행운의 행동: 따뜻한 차 한 잔"
+      },
+      reversed: {
+        sub: "회복 우선",
+        title: "억지 출근 모드 끄기",
+        keywords: ["#컨디션", "#방전주의"],
+        advice: "몸이 먼저 신호를 보냈는데 버티면 내일이 더 길어져요. 오늘은 최소 기능만 하고 일찍 접어요.",
+        action: "알람 30분 앞당겨 취침 준비",
+        lucky: "주의할 것: 카페인으로 버티기"
+      }
+    },
+    {
+      num: "13",
+      icon: "scissors",
+      theme: "일·마감·프로젝트",
+      upright: {
+        sub: "정리 결단",
+        title: "아까워도 한 줄 자르기",
+        keywords: ["#편집", "#군더더기"],
+        advice: "내가 공들인 문장일수록 빼기 어렵죠. 독자 기준에서 길어지는 부분만 칼같이 잘라 내요.",
+        action: "초안에서 가장 긴 문장 삭제",
+        lucky: "행운의 행동: 원본 사본 따로 저장"
+      },
+      reversed: {
+        sub: "손절 타이밍",
+        title: "안 되는 안건 접기",
+        keywords: ["#철수", "#시간방어"],
+        advice: "반응도 없고 조건도 안 맞는데 붙잡고 있으면 기회비용만 커져요. 깔끔하게 내려놓는 것도 실력이에요.",
+        action: "보류 안건 폴더로 옮겨 두기",
+        lucky: "주의할 것: 미련에 추가 시안 제작"
+      }
+    },
+    {
+      num: "14",
+      icon: "inkwell",
+      theme: "인간관계·연락·눈치",
+      upright: {
+        sub: "온도 조절",
+        title: "과한 친절 한 스푼 빼기",
+        keywords: ["#거리두기", "#말투"],
+        advice: "불안해서 설명을 덧붙이면 오히려 가벼워 보여요. 담백한 존댓말과 짧은 마침표가 더 단단해요.",
+        action: "보낼 메시지에서 느낌표 지우기",
+        lucky: "행운의 행동: 초안 소리 내어 읽기"
+      },
+      reversed: {
+        sub: "오해 차단",
+        title: "서운함 바로 풀기",
+        keywords: ["#소통", "#오해방지"],
+        advice: "속으로 삭이다가 한 번에 터지면 수습이 더 힘들어요. 짧고 무덤덤하게 사실만 짚고 넘어가요.",
+        action: "확인 필요한 질문 한 줄 보내기",
+        lucky: "주의할 것: 밤늦은 장문 호소"
+      }
+    },
+    {
+      num: "15",
+      icon: "lighthouse",
+      theme: "일·마감·프로젝트",
+      upright: {
+        sub: "첫인상 점검",
+        title: "제목부터 다시 쓰기",
+        keywords: ["#도입부", "#클릭유도"],
+        advice: "내용이 좋아도 첫 줄에서 멈추면 끝이에요. 상대가 3초 안에 얻을 이득을 맨 앞에 걸어요.",
+        action: "제목 후보 3개 적어 비교하기",
+        lucky: "행운의 행동: 모바일 미리보기 확인"
+      },
+      reversed: {
+        sub: "방향 재정렬",
+        title: "약속 범위 못 박기",
+        keywords: ["#범위설정", "#일정"],
+        advice: "어디까지 해주는지 모호하면 끝이 안 보여요. 포함 항목과 제외 항목을 숫자로 적어 두세요.",
+        action: "제외 범위 2줄 체크리스트 작성",
+        lucky: "주의할 것: '대충 맞춰드릴게요'"
+      }
+    },
+    {
+      num: "16",
+      icon: "envelope",
+      theme: "인간관계·연락·눈치",
+      upright: {
+        sub: "전달의 품격",
+        title: "답장 미루지 않기",
+        keywords: ["#신뢰", "#응답속도"],
+        advice: "완벽한 답을 쓰려다 하루를 넘기지 말아요. 확인했다는 한 줄만 먼저 보내도 관계가 편해져요.",
+        action: "밀린 채팅 1곳에 수신 확인 톡",
+        lucky: "행운의 행동: 마감 시간 함께 명시"
+      },
+      reversed: {
+        sub: "감정 완충",
+        title: "톡방 나가기 대신 음소거",
+        keywords: ["#눈치관리", "#피로감소"],
+        advice: "굳이 티 내며 끊지 않아도 당장 내 평화는 지킬 수 있어요. 알림만 꺼 두고 한 박자 쉬어요.",
+        action: "소란스러운 방 알림 끄기",
+        lucky: "주의할 것: 카톡 프로필 저격글"
+      }
+    },
+    {
+      num: "17",
+      icon: "hourglass",
+      theme: "휴식·컨디션·번아웃",
+      upright: {
+        sub: "시간 숙성",
+        title: "결정 내일 아침으로",
+        keywords: ["#숙고", "#성급함금지"],
+        advice: "지친 상태의 예스·노는 자주 틀려요. 핵심 메모만 남기고 하룻밤 재운 뒤 다시 판단해요.",
+        action: "보류 메모에 이유 한 줄 적기",
+        lucky: "행운의 행동: 퇴근 후 업무앱 닫기"
+      },
+      reversed: {
+        sub: "시간 낭비 차단",
+        title: "무의미한 스크롤 끊기",
+        keywords: ["#도파민", "#집중회복"],
+        advice: "쉬려고 켠 영상이 오히려 머리를 더 무겁게 만들어요. 10분만 화면 끄고 눈을 식혀 봐요.",
+        action: "SNS 앱 폴더 맨 뒤로 이동",
+        lucky: "주의할 것: 침대 위 숏폼 정주행"
+      }
+    },
+    {
+      num: "18",
+      icon: "lantern",
+      theme: "AI·업무 효율·새로운 시도",
+      upright: {
+        sub: "실전 테스트",
+        title: "작은 실험 먼저 돌리기",
+        keywords: ["#테스트", "#AI활용"],
+        advice: "전체를 갈아엎기 전에 1인분만 먼저 돌려 봐요. 되는지 안 되는지 숫자로 확인하는 게 빨라요.",
+        action: "샘플 1건으로 AI 결과 비교",
+        lucky: "행운의 행동: 실패 사례 메모 남기기"
+      },
+      reversed: {
+        sub: "맹신 경계",
+        title: "숫자·날짜 눈으로 검증",
+        keywords: ["#팩트체크", "#실수방지"],
+        advice: "그럴듯한 문장일수록 구멍이 숨어 있어요. 금액, 기한, 고유명사는 꼭 원본이랑 대조해요.",
+        action: "초안 속 숫자 3개 직접 대조",
+        lucky: "주의할 것: 무검증 외부 전달"
+      }
+    },
+    {
+      num: "19",
+      icon: "ribbon",
+      theme: "돈·지출·가치",
+      upright: {
+        sub: "마무리 점검",
+        title: "숨은 수수료 확인하기",
+        keywords: ["#정산검수", "#실수령"],
+        advice: "견적서 합계만 믿지 말고 배송비·세금·수수료를 따로 봐요. 마지막 한 줄이 남는 돈을 바꿔요.",
+        action: "최근 청구서 항목 끝까지 읽기",
+        lucky: "행운의 행동: 카드 혜택 한도 체크"
+      },
+      reversed: {
+        sub: "가치 방어",
+        title: "할인 요청에 흔들리지 않기",
+        keywords: ["#네고방어", "#기준가"],
+        advice: "깎아 달라는 말에 바로 흔들리면 다음에도 기준이 무너져요. 대신 수량이나 구성을 조정해요.",
+        action: "할인 불가 시 대안 1줄 준비",
+        lucky: "주의할 것: 이유 없는 덤 추가"
+      }
+    },
+    {
+      num: "20",
+      icon: "window",
+      theme: "휴식·컨디션·번아웃",
+      upright: {
+        sub: "공기 환기",
+        title: "자리 뜨고 10분 걷기",
+        keywords: ["#환기", "#머릿속정리"],
+        advice: "답이 안 나올 땐 의자에서 일어나는 게 가장 빨라요. 바람 한 번 쐬고 오면 문장이 다시 보여요.",
+        action: "현관 밖 나가 하늘 한 번 보기",
+        lucky: "행운의 행동: 이어폰 빼고 걷기"
+      },
+      reversed: {
+        sub: "경계 회복",
+        title: "집안일까지 떠안지 않기",
+        keywords: ["#역할분담", "#과부하"],
+        advice: "일도 집안일도 혼자 다 짊어지면 금방 번아웃이 와요. 당장 안 해도 될 집안일은 미뤄 둬요.",
+        action: "오늘 생략할 집안일 1개 고르기",
+        lucky: "주의할 것: 완벽한 살림 강박"
+      }
+    },
+    {
+      num: "21",
+      icon: "key",
+      theme: "돈·지출·가치",
+      upright: {
+        sub: "핵심 해법",
+        title: "새는 구멍 하나만 막기",
+        keywords: ["#지출점검", "#현실해법"],
+        advice: "가계부를 완벽히 쓰려다 포기하지 말아요. 이번 달 가장 아까웠던 지출 한 건만 원인을 적어 봐요.",
+        action: "어제 쓴 돈 중 1건 메모하기",
+        lucky: "행운의 행동: 체크카드 사용 전환"
+      },
+      reversed: {
+        sub: "조건 재협상",
+        title: "계약 조항 다시 읽기",
+        keywords: ["#리스크관리", "#확인"],
+        advice: "익숙하다는 이유로 넘긴 조항이 나중에 발목을 잡아요. 수정 횟수와 기한부터 다시 확인해요.",
+        action: "진행 중 문서 조건 3줄 점검",
+        lucky: "주의할 것: 서명 전 대충 동의"
+      }
+    },
+    {
+      num: "22",
+      icon: "sun",
+      theme: "선택·미루기·실행",
+      upright: {
+        sub: "확실한 한 걸음",
+        title: "가장 쉬운 것부터 완료",
+        keywords: ["#성취감", "#시동"],
+        advice: "큰 산을 넘기 전에 작은 체크 하나만 찍어 봐요. 몸에 시동이 걸리면 다음 일도 따라와요.",
+        action: "3분 내 끝낼 일 1개 처리하기",
+        lucky: "행운의 행동: 완료 항목에 체크 표시"
+      },
+      reversed: {
+        sub: "과열 진정",
+        title: "욕심 한 가지만 내려놓기",
+        keywords: ["#페이싱", "#지속가능"],
+        advice: "한 번에 다 보여주려 하면 금방 지치고 초점이 흐려져요. 오늘은 딱 한 가지 목표만 들고 가요.",
+        action: "오늘 목표 3개 중 2개 보류",
+        lucky: "주의할 것: 무리한 일정 추가"
+      }
+    }
+    ];
+
+    /* ============================================
+       카드 뒷면 인라인 SVG (새싹 + 만년필 촉 + 별 + 이중 라인 프레임)
+       ============================================ */
+    function getCardBackSVG() {
+      return `
+      <svg viewBox="0 0 120 196" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="4" y="4" width="112" height="188" rx="8" fill="#FCFBF7"/>
+        <rect x="8" y="8" width="104" height="180" rx="5" stroke="#5F6F52" stroke-width="0.95" stroke-opacity="0.72"/>
+        <rect x="11.5" y="11.5" width="97" height="173" rx="3.5" stroke="#C88A5B" stroke-width="0.7" stroke-opacity="0.58"/>
+        <path d="M28 19H48M72 19H92M28 177H48M72 177H92" stroke="#5F6F52" stroke-width="0.7" stroke-opacity="0.45"/>
+        <path d="M18 22L19.5 18L21 22L25 23.5L21 25L19.5 29L18 25L14 23.5L18 22Z" stroke="#C88A5B" stroke-width="0.85"/>
+        <path d="M102 22L103.5 18L105 22L109 23.5L105 25L103.5 29L102 25L98 23.5L102 22Z" stroke="#C88A5B" stroke-width="0.85"/>
+        <path d="M18 172L19.5 168L21 172L25 173.5L21 175L19.5 179L18 175L14 173.5L18 172Z" stroke="#C88A5B" stroke-width="0.85"/>
+        <path d="M102 172L103.5 168L105 172L109 173.5L105 175L103.5 179L102 175L98 173.5L102 172Z" stroke="#C88A5B" stroke-width="0.85"/>
+        <path d="M60 33L62.2 26L64.4 33L71 35.2L64.4 37.4L62.2 44.4L60 37.4L53.4 35.2L60 33Z" stroke="#C88A5B" stroke-width="1"/>
+        <path d="M84 55L85.4 51L86.8 55L90.8 56.4L86.8 57.8L85.4 61.8L84 57.8L80 56.4L84 55Z" stroke="#5F6F52" stroke-width="0.8" stroke-opacity="0.7"/>
+        <path d="M35 66L36.2 63L37.4 66L40.4 67.2L37.4 68.4L36.2 71.4L35 68.4L32 67.2L35 66Z" stroke="#C88A5B" stroke-width="0.8"/>
+        <circle cx="79" cy="76" r="1.2" fill="#C88A5B"/>
+        <circle cx="30" cy="48" r="1.1" fill="#5F6F52" fill-opacity="0.65"/>
+        <circle cx="88" cy="148" r="1.2" fill="#C88A5B"/>
+        <g stroke="#5F6F52" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M46 151C46 125 50 96 63 59"/>
+          <path d="M51 112C35 110 27 98 31 85C43 87 51 98 51 112Z" fill="#FCFBF7"/>
+          <path d="M51 112C43 102 38 94 31 85" stroke-width="0.85"/>
+          <path d="M56 91C71 89 80 78 79 65C66 67 57 77 56 91Z" fill="#FCFBF7"/>
+          <path d="M56 91C64 81 71 73 79 65" stroke-width="0.85"/>
+          <path d="M61 63C56 53 60 44 69 43C72 52 69 60 61 63Z" fill="#FCFBF7"/>
+          <path d="M48 134C36 134 29 126 30 116C40 117 46 125 48 134Z" fill="#FCFBF7"/>
+        </g>
+        <g transform="translate(76, 128) rotate(32)" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M0 -24L11 -4L8 20H-8L-11 -4L0 -24Z" fill="#FCFBF7" stroke="#5F6F52" stroke-width="1.15"/>
+          <line x1="0" y1="-24" x2="0" y2="-3" stroke="#5F6F52" stroke-width="1"/>
+          <circle cx="0" cy="-1" r="2.2" fill="#FCFBF7" stroke="#C88A5B" stroke-width="1.1"/>
+          <line x1="-9.5" y1="6" x2="9.5" y2="6" stroke="#C88A5B" stroke-width="1"/>
+          <rect x="-7.5" y="13" width="15" height="6" rx="1" fill="#FCFBF7" stroke="#5F6F52" stroke-width="0.95"/>
+        </g>
+      </svg>`;
+    }
+
+    /* ============================================
+       카드 앞면 미니 상징 SVG 22종 (기존 12 + 신규 10)
+       ============================================ */
+    function getSymbolSVG(type) {
+      const common = 'width="64" height="64" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+      const icons = {
+        breath: `<svg ${common}><rect x="10" y="10" width="28" height="28" rx="4" stroke="#5F6F52" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="24" cy="24" r="6" stroke="#C88A5B" stroke-width="1.6"/></svg>`,
+        nib: `<svg ${common}><path d="M24 7L35 23L31 40H17L13 23L24 7Z" stroke="#5F6F52" stroke-width="1.5"/><line x1="24" y1="7" x2="24" y2="23" stroke="#5F6F52" stroke-width="1.3"/><circle cx="24" cy="25" r="2.4" stroke="#C88A5B" stroke-width="1.5"/></svg>`,
+        paper: `<svg ${common}><rect x="12" y="9" width="22" height="28" rx="2" stroke="#5F6F52" stroke-width="1.5"/><path d="M16 15H28M16 21H26M16 27H24" stroke="#C88A5B" stroke-width="1.4"/><path d="M34 15H37V40H17V37" stroke="#5F6F52" stroke-width="1.3"/></svg>`,
+        knot: `<svg ${common}><path d="M10 24H38" stroke="#5F6F52" stroke-width="1.5"/><circle cx="24" cy="24" r="6" fill="#FCFBF7" stroke="#C88A5B" stroke-width="1.6"/><circle cx="24" cy="24" r="1.8" fill="#5F6F52"/></svg>`,
+        ruler: `<svg ${common}><rect x="9" y="17" width="30" height="14" rx="2" stroke="#5F6F52" stroke-width="1.5"/><path d="M16 17V23M22 17V21M28 17V23M34 17V21" stroke="#C88A5B" stroke-width="1.4"/></svg>`,
+        palette: `<svg ${common}><circle cx="24" cy="24" r="14" stroke="#5F6F52" stroke-width="1.5"/><circle cx="19" cy="19" r="2.3" fill="#C88A5B"/><circle cx="29" cy="19" r="2.1" fill="#5F6F52"/><circle cx="19" cy="29" r="2" fill="#5F6F52" fill-opacity="0.45"/><circle cx="29" cy="29" r="2" stroke="#C88A5B" stroke-width="1.3"/></svg>`,
+        lens: `<svg ${common}><circle cx="21" cy="21" r="10" stroke="#5F6F52" stroke-width="1.5"/><path d="M28.5 28.5L37 37" stroke="#C88A5B" stroke-width="2"/><path d="M17 18C18.2 16.4 20 15.6 22 15.8" stroke="#C88A5B" stroke-width="1.3"/></svg>`,
+        star: `<svg ${common}><path d="M24 8L27.5 18.5L38 22L27.5 25.5L24 36L20.5 25.5L10 22L20.5 18.5L24 8Z" stroke="#C88A5B" stroke-width="1.5"/><circle cx="24" cy="22" r="2" fill="#5F6F52"/></svg>`,
+        seed: `<svg ${common}><path d="M24 10C15 18 13 28 24 38C35 28 33 18 24 10Z" stroke="#5F6F52" stroke-width="1.5"/><path d="M24 18V32" stroke="#C88A5B" stroke-width="1.4"/></svg>`,
+        bookmark: `<svg ${common}><path d="M15 9H33V39L24 32L15 39V9Z" stroke="#5F6F52" stroke-width="1.5"/><path d="M20 17H28" stroke="#C88A5B" stroke-width="1.5"/></svg>`,
+        compass: `<svg ${common}><circle cx="24" cy="24" r="14" stroke="#5F6F52" stroke-width="1.5"/><path d="M29 15L26 26L15 29L22 22L29 15Z" stroke="#C88A5B" stroke-width="1.5"/></svg>`,
+        sprout: `<svg ${common}><path d="M24 38V21" stroke="#5F6F52" stroke-width="1.5"/><path d="M24 23C15 23 11 17 12 11C19 11 24 16 24 23Z" stroke="#5F6F52" stroke-width="1.4"/><path d="M24 20C32 20 36 14 35 9C28 9 24 14 24 20Z" stroke="#C88A5B" stroke-width="1.4"/></svg>`,
+        scissors: `<svg ${common}><circle cx="15" cy="33" r="4.5" stroke="#5F6F52" stroke-width="1.5"/><circle cx="33" cy="33" r="4.5" stroke="#5F6F52" stroke-width="1.5"/><path d="M18.5 29.5L32 11M29.5 29.5L16 11" stroke="#C88A5B" stroke-width="1.5"/></svg>`,
+        inkwell: `<svg ${common}><path d="M16 24H32L35 38H13L16 24Z" stroke="#5F6F52" stroke-width="1.5"/><path d="M19 24V18H29V24" stroke="#C88A5B" stroke-width="1.5"/><path d="M24 9V18" stroke="#5F6F52" stroke-width="1.5"/></svg>`,
+        lighthouse: `<svg ${common}><path d="M18 38L21 15H27L30 38" stroke="#5F6F52" stroke-width="1.5"/><path d="M19 15L24 9L29 15" stroke="#C88A5B" stroke-width="1.5"/><path d="M11 17L16 16M32 16L37 17" stroke="#C88A5B" stroke-width="1.4"/></svg>`,
+        envelope: `<svg ${common}><rect x="9" y="13" width="30" height="22" rx="2.5" stroke="#5F6F52" stroke-width="1.5"/><path d="M10 15L24 26L38 15" stroke="#C88A5B" stroke-width="1.5"/></svg>`,
+        hourglass: `<svg ${common}><path d="M14 10H34M14 38H34M17 10C17 20 24 22 24 24C24 26 17 28 17 38M31 10C31 20 24 22 24 24C24 26 31 28 31 38" stroke="#5F6F52" stroke-width="1.5"/><path d="M20 35H28" stroke="#C88A5B" stroke-width="1.8"/></svg>`,
+        lantern: `<svg ${common}><path d="M19 11H29M24 8V11M17 17H31L29 36H19L17 17Z" stroke="#5F6F52" stroke-width="1.5"/><circle cx="24" cy="26" r="3.5" stroke="#C88A5B" stroke-width="1.5"/></svg>`,
+        ribbon: `<svg ${common}><circle cx="24" cy="20" r="7" stroke="#5F6F52" stroke-width="1.5"/><path d="M20 26L15 39L24 33L33 39L28 26" stroke="#C88A5B" stroke-width="1.5"/></svg>`,
+        window: `<svg ${common}><rect x="11" y="10" width="26" height="28" rx="13" stroke="#5F6F52" stroke-width="1.5"/><path d="M24 10V38M11 24H37" stroke="#C88A5B" stroke-width="1.3"/></svg>`,
+        key: `<svg ${common}><circle cx="17" cy="24" r="7" stroke="#5F6F52" stroke-width="1.5"/><path d="M24 24H39M34 24V30M39 24V29" stroke="#C88A5B" stroke-width="1.6"/></svg>`,
+        sun: `<svg ${common}><circle cx="24" cy="24" r="7.5" stroke="#C88A5B" stroke-width="1.6"/><path d="M24 8V12M24 36V40M8 24H12M36 24H40M12.7 12.7L15.5 15.5M32.5 32.5L35.3 35.3M35.3 12.7L32.5 15.5M15.5 32.5L12.7 35.3" stroke="#5F6F52" stroke-width="1.5"/></svg>`
+      };
+      return icons[type] || icons.sprout;
+    }
+
+    /* ============================================
+       상태 및 DOM 참조
+       ============================================ */
+    const introStage = document.getElementById("introStage");
+    const clickCue = document.getElementById("clickCue");
+    const tarotFan = document.getElementById("tarotFan");
+    const resultView = document.getElementById("resultView");
+    const resultBackFace = document.getElementById("resultBackFace");
+    const resNum = document.getElementById("resNum");
+    const resSymbol = document.getElementById("resSymbol");
+    const resTitle = document.getElementById("resTitle");
+    const resChips = document.getElementById("resChips");
+    const resAdvice = document.getElementById("resAdvice");
+    const resTip = document.getElementById("resTip");
+    const resDirBadge = document.getElementById("resDirBadge");
+    const resDirText = document.getElementById("resDirText");
+    const resLuckyTag = document.getElementById("resLuckyTag");
+    const resLuckyText = document.getElementById("resLuckyText");
+    const redrawBtn = document.getElementById("redrawBtn");
+    const shareBtn = document.getElementById("shareBtn");
+    const blogLink = document.getElementById("blogLink");
+    const inquiryBtn = document.getElementById("inquiryBtn");
+    const toastEl = document.getElementById("toast");
+
+    let isAnimating = false;
+    let lastCardNum = null;
+    let currentCard = null;
+    let currentDir = "upright";
+    let toastTimer = null;
+
+    // 13장 촘촘한 광폭 부채꼴 (v7: 가운데 카드 살짝 띄워 포인트!)
+    const FAN_SLOTS = Array.from({ length: 13 }, (_, idx) => {
+      const i = idx - 6; // -6 .. +6
+      const centerLift = i === 0 ? -14 : Math.abs(i) === 1 ? -4 : 0;
+      return {
+        rot: Number((i * 4.4).toFixed(1)),
+        tx: i * 24,
+        ty: Number((i * i * 1.45 + centerLift).toFixed(1)),
+        z: 10 - Math.abs(i),
+        spread: Math.abs(i) === 0 ? 11 : Math.abs(i) <= 2 ? 9 : 6
+      };
+    });
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("is-show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("is-show");
+      }, 2400);
+    }
+
+    // v15: 비복원 셔플 덱 — 44가지(22장 × 정/역방향)를 전부 볼 때까지 절대 안 겹침!
+    const DECK_KEY = "seabomm_tarot_bag_v15";
+    let shuffleBag = [];
+
+    function buildFreshBag(avoidCardNum) {
+      const items = [];
+      for (const c of CARDS) {
+        items.push({ num: c.num, dir: "upright" });
+        items.push({ num: c.num, dir: "reversed" });
+      }
+      for (let i = items.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [items[i], items[j]] = [items[j], items[i]];
+      }
+      // 새 덱 첫 장이 직전 카드와 같으면 뒤쪽과 교체
+      if (avoidCardNum && items[items.length - 1].num === avoidCardNum) {
+        const swapIdx = items.findIndex((it) => it.num !== avoidCardNum);
+        if (swapIdx >= 0) {
+          [items[items.length - 1], items[swapIdx]] = [items[swapIdx], items[items.length - 1]];
+        }
+      }
+      return items;
+    }
+
+    function loadBag() {
+      try {
+        const raw = sessionStorage.getItem(DECK_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (_) {}
+      return buildFreshBag(lastCardNum);
+    }
+
+    function saveBag(bag) {
+      try {
+        sessionStorage.setItem(DECK_KEY, JSON.stringify(bag));
+      } catch (_) {}
+    }
+
+    function pickNextReading() {
+      if (!Array.isArray(shuffleBag) || shuffleBag.length === 0) {
+        shuffleBag = loadBag();
+      }
+      let next = shuffleBag.pop();
+      if (!next) {
+        shuffleBag = buildFreshBag(lastCardNum);
+        next = shuffleBag.pop();
+      }
+      saveBag(shuffleBag);
+      const card = CARDS.find((c) => c.num === next.num) || CARDS[0];
+      lastCardNum = card.num;
+      return { card, dir: next.dir };
+    }
+
+    function pickRandomCard() {
+      return pickNextReading().card;
+    }
+
+    function getFanScale() {
+      const w = Math.min(window.innerWidth || 390, 460);
+      return Math.max(0.86, Math.min(1.16, w / 390));
+    }
+
+    function renderFan() {
+      const backSVG = getCardBackSVG();
+      const scale = getFanScale();
+      tarotFan.innerHTML = "";
+      tarotFan.classList.remove("has-hover", "is-picking");
+
+      FAN_SLOTS.forEach((slot, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "fan-card";
+        btn.setAttribute("aria-label", `${idx + 1}번째 타로 카드 선택`);
+        btn.style.setProperty("--rot", `${slot.rot}deg`);
+        btn.style.setProperty("--tx", `${Math.round(slot.tx * scale)}px`);
+        btn.style.setProperty("--ty", `${Math.round(slot.ty * scale)}px`);
+        btn.style.setProperty("--spread", `${Math.round(slot.spread * scale)}px`);
+        btn.style.setProperty("--z", slot.z);
+        btn.innerHTML = `<div class="fan-card-inner">${backSVG}</div>`;
+
+        const handleHoverStart = () => {
+          if (isAnimating) return;
+          tarotFan.classList.add("has-hover");
+          const all = tarotFan.querySelectorAll(".fan-card");
+          all.forEach((el, i) => {
+            el.classList.toggle("is-hover", i === idx);
+            el.classList.toggle("shift-left", i < idx);
+            el.classList.toggle("shift-right", i > idx);
+          });
+        };
+
+        const handleHoverEnd = () => {
+          tarotFan.classList.remove("has-hover");
+          tarotFan.querySelectorAll(".fan-card").forEach((el) => {
+            el.classList.remove("is-hover", "shift-left", "shift-right");
+          });
+        };
+
+        btn.addEventListener("pointerenter", handleHoverStart);
+        btn.addEventListener("pointerleave", handleHoverEnd);
+        btn.addEventListener("focus", handleHoverStart);
+        btn.addEventListener("blur", handleHoverEnd);
+        btn.addEventListener("click", () => selectCard(btn));
+
+        tarotFan.appendChild(btn);
+      });
+    }
+
+    function escapeHTML(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getLuckySVG(isWarn) {
+      if (isWarn) {
+        return '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3L22 20.5H2L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9.4V14.4M12 17.1V17.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+      }
+      return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5L14.2 9.8L21.5 12L14.2 14.2L12 21.5L9.8 14.2L2.5 12L9.8 9.8L12 2.5Z" fill="currentColor"/></svg>';
+    }
+
+    function populateResult(card, direction) {
+      const dir = direction === "reversed" ? "reversed" : "upright";
+      const isRev = dir === "reversed";
+      const reading = card[dir];
+
+      resNum.textContent = `${card.num} / ${String(CONFIG.totalCards).padStart(2, "0")}`;
+      resSymbol.innerHTML = getSymbolSVG(card.icon);
+      resSymbol.classList.toggle("is-reversed", isRev);
+      resDirBadge.classList.toggle("is-upright", !isRev);
+      resDirBadge.classList.toggle("is-reversed", isRev);
+      resDirText.textContent = `${isRev ? "역방향" : "정방향"} · ${reading.sub}`;
+      resTitle.textContent = reading.title;
+      resChips.innerHTML = reading.keywords
+        .map((kw) => `<span class="chip">${escapeHTML(kw)}</span>`)
+        .join("");
+      resAdvice.textContent = reading.advice;
+      resTip.textContent = reading.action;
+
+      const luckyRaw = String(reading.lucky || "");
+      const luckyIdx = luckyRaw.indexOf(":");
+      const luckyLabel = (luckyIdx >= 0 ? luckyRaw.slice(0, luckyIdx) : "행운 포인트").trim();
+      const luckyBody = (luckyIdx >= 0 ? luckyRaw.slice(luckyIdx + 1) : luckyRaw).trim();
+      const isWarn = luckyLabel === "주의할 것";
+      resLuckyTag.classList.toggle("is-good", !isWarn);
+      resLuckyTag.classList.toggle("is-warn", isWarn);
+      resLuckyTag.innerHTML = `${getLuckySVG(isWarn)}<span>${escapeHTML(luckyLabel)}</span>`;
+      resLuckyText.textContent = luckyBody;
+    }
+
+    function selectCard(selectedBtn) {
+      if (isAnimating) return;
+      isAnimating = true;
+
+      const drawn = pickNextReading();
+      currentCard = drawn.card;
+      currentDir = drawn.dir;
+      populateResult(currentCard, currentDir);
+
+      // 역방향: 카드가 앞면으로 넘어오는 순간 아이콘이 180° 회전하도록 잠시 보류
+      if (currentDir === "reversed") resSymbol.classList.remove("is-reversed");
+
+      clickCue.classList.add("is-hidden");
+      tarotFan.classList.remove("has-hover");
+      tarotFan.classList.add("is-picking");
+      selectedBtn.classList.add("is-selected");
+
+      setTimeout(() => {
+        introStage.classList.add("is-hidden");
+        resultView.classList.add("is-visible");
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            resultView.classList.add("is-flipped");
+            isAnimating = false;
+            if (currentDir === "reversed") {
+              setTimeout(() => {
+                if (resultView.classList.contains("is-flipped")) {
+                  resSymbol.classList.add("is-reversed");
+                }
+              }, 540);
+            }
+          }, 90);
+        });
+      }, 420);
+    }
+
+    function resetToDeck() {
+      if (isAnimating) return;
+      isAnimating = true;
+
+      resultView.classList.remove("is-flipped");
+      setTimeout(() => {
+        resultView.classList.remove("is-visible");
+        renderFan();
+        introStage.classList.remove("is-hidden");
+        clickCue.classList.remove("is-hidden");
+        isAnimating = false;
+      }, 320);
+    }
+
+    async function shareResult() {
+      if (!currentCard) return;
+      const dir = currentDir === "reversed" ? "reversed" : "upright";
+      const reading = currentCard[dir];
+      const dirLabel = dir === "reversed" ? "역방향" : "정방향";
+      const shareText = `[${CONFIG.brandName} 오늘의 타로] ${currentCard.num}. ${reading.title} (${dirLabel} · ${reading.sub})\n${reading.advice}\n\n오늘 딱 하나: ${reading.action}\n${reading.lucky}`;
+      const shareUrl = window.location.href;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: `[${CONFIG.brandName} 오늘의 타로] ${reading.title} (${dirLabel})`,
+            text: shareText,
+            url: shareUrl
+          });
+          showToast("결과를 공유했어요.");
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(`${shareText}\n${shareUrl}`);
+        showToast("결과 문구와 링크가 복사됐어요.");
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = `${shareText}\n${shareUrl}`;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast("결과 문구와 링크가 복사됐어요.");
+      }
+    }
+
+    /* 초기화 */
+    document.title = `${CONFIG.brandName} — 고민 해결 타로`;
+    blogLink.href = CONFIG.blogUrl;
+    resultBackFace.innerHTML = getCardBackSVG();
+    renderFan();
+
+    window.addEventListener("resize", () => {
+      if (!resultView.classList.contains("is-visible")) {
+        renderFan();
+      }
+    });
+
+    redrawBtn.addEventListener("click", resetToDeck);
+    shareBtn.addEventListener("click", shareResult);
+    inquiryBtn.addEventListener("click", () => {
+      if (CONFIG.inquiryMode === "link" && CONFIG.inquiryUrl) {
+        window.open(CONFIG.inquiryUrl, "_blank", "noopener,noreferrer");
+      } else {
+        showToast(CONFIG.inquiryToastMessage);
+      }
+    });
+  </script>
+</body>
+</html>
